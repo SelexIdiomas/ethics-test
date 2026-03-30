@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Match the Headline — Unethical Business Practices</title>
+<style>
+/* =============================================
+   CSS VARIABLES & RESET
+   ============================================= */
+:root {
+  --ink:        #1a1209;
+  --ink-light:  #3d2f1a;
+  --paper:      #f5edd8;
+  --paper-dark: #e8dcc4;
+  --paper-aged: #d4c49e;
+  --red-soft:   #c0392b;
+  --green-soft: #27613a;
+  --amber:      #b5651d;
+  --cream-ui:   #fdf6e3;
+  --border:     #bfaa88;
+  --shadow:     rgba(60,35,5,0.18);
+  --selected-bg:#fff8e1;
+  --selected-border: #b5651d;
+  --correct-bg: #e8f5e9;
+  --correct-border: #27613a;
+  --wrong-bg:   #fdecea;
+  --wrong-border: #c0392b;
+  --font-headline: Georgia, 'Times New Roman', serif;
+  --font-ui: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #c9b899;
+  background-image:
+    radial-gradient(ellipse at 20% 10%, #d6c8a8 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 90%, #b8a880 0%, transparent 60%);
+  min-height: 100vh;
+  font-family: var(--font-ui);
+  color: var(--ink);
+  padding: 0 0 60px;
+}
+
+/* =============================================
+   HEADER — EDITORIAL MASTHEAD
+   ============================================= */
+.masthead {
+  background: var(--ink);
+  color: var(--paper);
+  text-align: center;
+  padding: 18px 24px 14px;
+  position: relative;
+  overflow: hidden;
+}
+.masthead::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg, transparent, transparent 3px,
+    rgba(255,255,255,0.03) 3px, rgba(255,255,255,0.03) 4px
+  );
+  pointer-events: none;
+}
+.masthead-title {
+  font-family: var(--font-headline);
+  font-size: clamp(1.5rem, 4vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.15;
+}
+.masthead-sub {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.65;
+  margin-top: 4px;
+  font-family: var(--font-ui);
+}
+.masthead-rule {
+  border: none;
+  border-top: 2px solid var(--paper-aged);
+  margin: 10px auto 0;
+  width: 60%;
+  opacity: 0.4;
+}
+
+/* =============================================
+   MAIN CONTAINER
+   ============================================= */
+.page-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px 0;
+}
+
+/* INTRO BOX */
+.intro-box {
+  background: var(--cream-ui);
+  border: 1.5px solid var(--border);
+  border-radius: 2px;
+  padding: 16px 22px;
+  margin-bottom: 22px;
+  font-size: 0.97rem;
+  line-height: 1.65;
+  color: var(--ink-light);
+  box-shadow: 2px 3px 10px var(--shadow);
+  position: relative;
+}
+.intro-box::before {
+  content: '✦ INSTRUCTIONS ✦';
+  display: block;
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  color: var(--amber);
+  margin-bottom: 7px;
+  font-family: var(--font-ui);
+}
+
+/* DOTTED RULE */
+.dotted-rule {
+  border: none;
+  border-top: 2px dashed var(--paper-aged);
+  margin: 0 0 22px;
+  opacity: 0.7;
+}
+
+/* SCORE + CONTROLS BAR */
+.controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.score-badge {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-headline);
+  font-size: 1.05rem;
+  padding: 6px 16px;
+  border-radius: 2px;
+  letter-spacing: 0.05em;
+}
+.score-badge span {
+  color: #f0c040;
+}
+.btn-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+button.btn {
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 7px 18px;
+  border-radius: 2px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, transform 0.1s, box-shadow 0.15s;
+  outline-offset: 3px;
+}
+button.btn:active { transform: translateY(1px); }
+.btn-check {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.btn-check:hover { background: var(--ink-light); box-shadow: 0 3px 8px var(--shadow); }
+.btn-reset {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.btn-reset:hover { background: var(--paper-aged); }
+.btn-show {
+  background: transparent;
+  color: var(--amber);
+  border-color: var(--amber);
+}
+.btn-show:hover { background: #fff3e0; }
+
+/* =============================================
+   TWO-COLUMN LAYOUT
+   ============================================= */
+.activity-grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 24px;
+  align-items: start;
+}
+@media (max-width: 720px) {
+  .activity-grid { grid-template-columns: 1fr; }
+}
+
+/* =============================================
+   COLUMN LABELS
+   ============================================= */
+.col-label {
+  font-size: 0.62rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  opacity: 0.7;
+  margin-bottom: 10px;
+  font-family: var(--font-ui);
+}
+
+/* =============================================
+   HEADLINE CARDS — "TORN NEWSPAPER" STYLE
+   ============================================= */
+.headlines-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Each card is a torn newspaper clipping */
+.headline-card {
+  background: var(--paper);
+  /* Subtle paper texture via layered gradients */
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent, transparent 22px,
+      rgba(180,160,110,0.10) 22px, rgba(180,160,110,0.10) 23px
+    ),
+    linear-gradient(135deg, #fdf7e8 0%, #f0e3c0 50%, #ede0be 100%);
+  border-radius: 1px;
+  padding: 14px 18px 13px;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.18s, box-shadow 0.18s;
+  /* Irregular torn border effect using clip-path */
+  clip-path: polygon(
+    0% 2%, 1.5% 0%, 3% 1%, 5% 0%, 7% 2%, 9% 0.5%, 12% 1.5%, 15% 0%,
+    18% 1%, 21% 0%, 25% 1.5%, 28% 0.5%, 32% 1%, 36% 0%, 40% 1.5%,
+    44% 0.5%, 48% 1%, 52% 0%, 56% 1%, 60% 0.5%, 65% 1.5%, 70% 0%,
+    75% 1%, 80% 0.5%, 85% 1.5%, 90% 0%, 94% 1%, 97% 0.5%, 100% 1%,
+    100% 98%, 98.5% 100%, 97% 99%, 95% 100%, 92% 99%, 89% 100%,
+    85% 98.5%, 81% 100%, 77% 99%, 73% 100%, 69% 98.5%, 65% 100%,
+    61% 99%, 57% 100%, 53% 98.5%, 49% 100%, 45% 99%, 41% 100%,
+    37% 98.5%, 33% 100%, 29% 99%, 25% 100%, 21% 98.5%, 17% 100%,
+    13% 99%, 9% 100%, 5% 98.5%, 2% 100%, 0% 99%
+  );
+  box-shadow: 2px 4px 14px var(--shadow), 0 1px 3px rgba(0,0,0,0.10);
+  outline: none;
+  user-select: none;
+  min-height: 60px;
+}
+
+/* Rotation subtle — each odd/even slightly tilted */
+.headline-card:nth-child(odd)  { transform: rotate(-0.3deg); }
+.headline-card:nth-child(even) { transform: rotate(0.3deg); }
+
+.headline-card:hover:not(.locked) {
+  transform: rotate(0deg) translateY(-3px) scale(1.012) !important;
+  box-shadow: 4px 8px 22px var(--shadow);
+  z-index: 10;
+}
+.headline-card:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
+}
+
+/* Tape strip effect on top */
+.headline-card::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 13px;
+  background: rgba(255,240,180,0.55);
+  border: 1px solid rgba(200,180,100,0.4);
+  border-radius: 2px;
+  z-index: 1;
+}
+
+/* Tiny publication label */
+.card-pub {
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--amber);
+  opacity: 0.8;
+  margin-bottom: 6px;
+  font-family: var(--font-ui);
+}
+
+/* Headline text */
+.card-headline {
+  font-family: var(--font-headline);
+  font-size: clamp(0.88rem, 1.8vw, 1.05rem);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+/* Assigned category label (shown after matching) */
+.card-match-label {
+  margin-top: 8px;
+  font-size: 0.72rem;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 3px 9px;
+  border-radius: 20px;
+  display: inline-block;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+/* State: selected (waiting for category click) */
+.headline-card.selected {
+  background-image: linear-gradient(135deg, #fff8e0 0%, #fff0c0 100%);
+  outline: 2.5px solid var(--selected-border) !important;
+  transform: rotate(0deg) translateY(-2px) !important;
+  box-shadow: 0 0 0 4px rgba(181,101,29,0.15), 4px 6px 18px var(--shadow);
+}
+
+/* State: correct match */
+.headline-card.correct {
+  background-image: linear-gradient(135deg, #e8f5e9 0%, #d4edda 100%);
+  outline: 2px solid var(--correct-border) !important;
+}
+.headline-card.correct .card-match-label {
+  opacity: 1;
+  background: #c8e6c9;
+  color: var(--correct-border);
+}
+
+/* State: wrong match */
+.headline-card.wrong {
+  background-image: linear-gradient(135deg, #fdecea 0%, #fbd1cd 100%);
+  outline: 2px solid var(--wrong-border) !important;
+}
+.headline-card.wrong .card-match-label {
+  opacity: 1;
+  background: #ffcdd2;
+  color: var(--wrong-border);
+}
+
+/* State: matched (neutral, answer assigned) */
+.headline-card.matched .card-match-label { opacity: 1; }
+.headline-card.locked { cursor: default; }
+
+/* Shake animation for wrong answer */
+@keyframes shake {
+  0%,100% { transform: rotate(0deg) translateX(0); }
+  20%      { transform: rotate(0deg) translateX(-6px); }
+  40%      { transform: rotate(0deg) translateX(6px); }
+  60%      { transform: rotate(0deg) translateX(-4px); }
+  80%      { transform: rotate(0deg) translateX(4px); }
+}
+.headline-card.shake { animation: shake 0.4s ease; }
+
+/* =============================================
+   CATEGORIES COLUMN
+   ============================================= */
+.categories-col {
+  position: sticky;
+  top: 16px;
+}
+.categories-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  list-style: none;
+}
+.category-chip {
+  background: var(--cream-ui);
+  border: 2px solid var(--border);
+  border-radius: 2px;
+  padding: 9px 14px;
+  font-size: 0.82rem;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.12s, opacity 0.2s;
+  outline: none;
+  text-align: left;
+  position: relative;
+  box-shadow: 1px 2px 6px rgba(60,35,5,0.10);
+}
+.category-chip::before {
+  content: '→';
+  margin-right: 7px;
+  font-size: 0.75rem;
+  opacity: 0.5;
+  transition: opacity 0.15s;
+}
+.category-chip:hover:not(.used):not(.locked) {
+  background: #fff8e1;
+  border-color: var(--amber);
+  transform: translateX(3px);
+}
+.category-chip:hover:not(.used):not(.locked)::before { opacity: 1; }
+.category-chip:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+.category-chip.selected-cat {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.category-chip.used {
+  opacity: 0.35;
+  cursor: not-allowed;
+  text-decoration: line-through;
+  pointer-events: none;
+}
+.category-chip.locked { cursor: default; }
+
+/* =============================================
+   FINAL MESSAGE
+   ============================================= */
+.final-message {
+  display: none;
+  text-align: center;
+  margin: 28px 0 0;
+  padding: 20px 28px;
+  background: var(--cream-ui);
+  border: 2px solid var(--correct-border);
+  border-radius: 2px;
+  box-shadow: 2px 4px 14px var(--shadow);
+}
+.final-message.visible { display: block; }
+.final-message h2 {
+  font-family: var(--font-headline);
+  font-size: 1.5rem;
+  color: var(--correct-border);
+  margin-bottom: 6px;
+}
+.final-message p {
+  font-size: 0.92rem;
+  color: var(--ink-light);
+  line-height: 1.6;
+}
+
+/* =============================================
+   FOOTER
+   ============================================= */
+.footer-rule {
+  border: none;
+  border-top: 1.5px solid var(--paper-aged);
+  margin: 36px auto 0;
+  width: 80%;
+  opacity: 0.5;
+}
+.footer-text {
+  text-align: center;
+  margin-top: 10px;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  opacity: 0.45;
+}
+</style>
+</head>
+<body>
+
+<!-- =============================================
+     MASTHEAD / EDITORIAL HEADER
+     ============================================= -->
+<header class="masthead" role="banner">
+  <div class="masthead-title">The Ethics Gazette</div>
+  <div class="masthead-sub">Business Ethics · Interactive Edition</div>
+  <hr class="masthead-rule" aria-hidden="true">
+</header>
+
+<main class="page-wrap" id="main-content">
+
+  <!-- INTRO -->
+  <div class="intro-box" role="note" aria-label="Activity instructions">
+    Every day, the news reports examples of unethical behaviour in business and society.
+    Read the headlines below and decide which unethical activity each one refers to.
+    Pay attention to context and key details before making your choice.
+  </div>
+
+  <hr class="dotted-rule" aria-hidden="true">
+
+  <!-- SCORE + CONTROLS -->
+  <div class="controls-bar">
+    <div class="score-badge" aria-live="polite" aria-atomic="true">
+      Matched: <span id="score-display">0</span> / 10
+    </div>
+    <div class="btn-group" role="group" aria-label="Activity controls">
+      <button class="btn btn-check" id="btn-check" onclick="checkAnswers()" aria-label="Check all answers">
+        ✓ Check Answers
+      </button>
+      <button class="btn btn-reset" id="btn-reset" onclick="resetActivity()" aria-label="Reset activity">
+        ↺ Reset
+      </button>
+      <button class="btn btn-show" id="btn-show" onclick="showAnswers()" aria-label="Show answer key">
+        ◉ Show Answers
+      </button>
+    </div>
+  </div>
+
+  <!-- TWO-COLUMN GRID -->
+  <div class="activity-grid">
+
+    <!-- LEFT: HEADLINE CARDS -->
+    <section aria-label="Newspaper headlines">
+      <div class="col-label" aria-hidden="true">📰 Headlines — click to select</div>
+      <div class="headlines-col" id="headlines-col" role="list">
+        <!-- Cards injected by JS -->
+      </div>
+    </section>
+
+    <!-- RIGHT: CATEGORY CHIPS -->
+    <aside aria-label="Unethical practice categories">
+      <div class="col-label" aria-hidden="true">🏷 Categories — click to match</div>
+      <ul class="categories-list" id="categories-list" role="list">
+        <!-- Chips injected by JS -->
+      </ul>
+    </aside>
+
+  </div>
+
+  <!-- FINAL SUCCESS MESSAGE -->
+  <div class="final-message" id="final-message" role="alert" aria-live="assertive">
+    <h2>🎉 Excellent Work!</h2>
+    <p>You've correctly matched all 10 headlines to their unethical business practices.<br>
+    Keep questioning what you read — ethical awareness matters.</p>
+  </div>
+
+  <hr class="footer-rule" aria-hidden="true">
+  <div class="footer-text" aria-hidden="true">The Ethics Gazette · Educational Use Only · All Headlines Are Fictional</div>
+
+</main>
+
+<script>
+/* =============================================
+   ANSWER KEY
+   Edit this object to update content easily.
+   key  = headline text (must match DATA array)
+   value = correct category string (must match CATEGORIES array)
+   ============================================= */
+const ANSWER_KEY = {
+  "Several major companies secretly agree to charge almost identical prices for basic services across the country.":
+    "Price fixing",
+  "Authorities discover that a multinational has been hiding profits in offshore accounts to avoid paying national taxes.":
+    "Tax fraud",
+  "Customs officials seize thousands of fake branded handbags being sold at local street markets.":
+    "Counterfeit goods",
+  "An industrial company is accused of dumping chemical waste into a nearby river for over a decade.":
+    "Environmental pollution",
+  "A senior executive is arrested after allegedly offering money to public officials in exchange for government contracts.":
+    "Bribery and corruption",
+  "A financial investigation reveals that stolen money was moved through multiple businesses to make it appear legal.":
+    "Money laundering",
+  "A company employee buys shares after receiving confidential information about a future company takeover.":
+    "Insider trading",
+  "An automotive firm is accused of secretly photographing and copying a competitor's new engine design.":
+    "Industrial espionage",
+  "Several qualified candidates are rejected after a company announces it prefers hiring only men for management roles.":
+    "Gender discrimination",
+  "A cosmetics company faces protests after admitting its products are tested on rabbits and mice.":
+    "Animal testing"
+};
+
+/* =============================================
+   DATA ARRAYS
+   ============================================= */
+// All headlines in a shuffled-friendly order
+const HEADLINES = Object.keys(ANSWER_KEY);
+
+// All categories (will be shuffled for display)
+const CATEGORIES = [
+  "Bribery and corruption",
+  "Tax fraud",
+  "Price fixing",
+  "Counterfeit goods",
+  "Environmental pollution",
+  "Money laundering",
+  "Gender discrimination",
+  "Insider trading",
+  "Animal testing",
+  "Industrial espionage"
+];
+
+// Tiny fake publication names for flavour
+const PUBS = [
+  "DAILY CHRONICLE", "THE MORNING HERALD", "GLOBAL REPORT",
+  "EVENING STANDARD", "THE BUSINESS TIMES", "METRO DISPATCH",
+  "CITY OBSERVER", "NATIONAL LEDGER", "THE WEEKLY REVIEW", "WORLD MONITOR"
+];
+
+/* =============================================
+   STATE
+   ============================================= */
+let selectedHeadlineId = null;  // currently selected card index
+let assignments = {};           // { headlineIndex: categoryName }
+let locked = false;             // true when "Show Answers" is active
+
+/* =============================================
+   BUILD UI
+   ============================================= */
+function buildUI() {
+  buildHeadlines();
+  buildCategories();
+}
+
+function buildHeadlines() {
+  const col = document.getElementById('headlines-col');
+  col.innerHTML = '';
+  HEADLINES.forEach((text, i) => {
+    const card = document.createElement('div');
+    card.className = 'headline-card';
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('aria-label', `Headline ${i+1}: ${text}`);
+    card.dataset.id = i;
+
+    card.innerHTML = `
+      <div class="card-pub" aria-hidden="true">${PUBS[i]}</div>
+      <div class="card-headline">${text}</div>
+      <div class="card-match-label" id="label-${i}" aria-live="polite"></div>
+    `;
+
+    card.addEventListener('click', () => handleHeadlineClick(i));
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleHeadlineClick(i); }
+    });
+
+    col.appendChild(card);
+  });
+}
+
+function buildCategories() {
+  const list = document.getElementById('categories-list');
+  list.innerHTML = '';
+
+  // Shuffle display order
+  const shuffled = [...CATEGORIES].sort(() => Math.random() - 0.5);
+
+  shuffled.forEach(cat => {
+    const li = document.createElement('li');
+    li.className = 'category-chip';
+    li.setAttribute('role', 'button');
+    li.setAttribute('tabindex', '0');
+    li.setAttribute('aria-label', `Category: ${cat}`);
+    li.dataset.cat = cat;
+    li.textContent = cat;
+
+    li.addEventListener('click', () => handleCategoryClick(cat));
+    li.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleCategoryClick(cat); }
+    });
+
+    list.appendChild(li);
+  });
+}
+
+/* =============================================
+   INTERACTION HANDLERS
+   ============================================= */
+function handleHeadlineClick(id) {
+  if (locked) return;
+  const card = getCard(id);
+
+  // Don't re-select a card that's already correctly matched
+  if (card.classList.contains('correct')) return;
+
+  if (selectedHeadlineId === id) {
+    // Deselect
+    card.classList.remove('selected');
+    selectedHeadlineId = null;
+    clearCatSelection();
+    return;
+  }
+
+  // Deselect previous
+  if (selectedHeadlineId !== null) {
+    getCard(selectedHeadlineId).classList.remove('selected');
+  }
+
+  selectedHeadlineId = id;
+  card.classList.add('selected');
+  card.setAttribute('aria-pressed', 'true');
+}
+
+function handleCategoryClick(cat) {
+  if (locked) return;
+  if (selectedHeadlineId === null) return;
+
+  // Category already used?
+  const chip = getCatChip(cat);
+  if (chip.classList.contains('used')) return;
+
+  // Assign
+  assignments[selectedHeadlineId] = cat;
+
+  // Update card label
+  const label = document.getElementById(`label-${selectedHeadlineId}`);
+  label.textContent = cat;
+
+  // Remove any previous state
+  const card = getCard(selectedHeadlineId);
+  card.classList.remove('selected', 'correct', 'wrong', 'matched');
+  card.setAttribute('aria-pressed', 'false');
+
+  // Mark as matched (neutral; check happens on btn click)
+  card.classList.add('matched');
+
+  // Mark category as used
+  chip.classList.add('used');
+  chip.setAttribute('aria-disabled', 'true');
+
+  selectedHeadlineId = null;
+  clearCatSelection();
+  updateScore();
+}
+
+/* =============================================
+   CHECK ANSWERS
+   ============================================= */
+function checkAnswers() {
+  if (locked) return;
+  let allCorrect = true;
+  let anyWrong = false;
+
+  HEADLINES.forEach((text, i) => {
+    const card = getCard(i);
+    const assigned = assignments[i];
+    if (!assigned) { allCorrect = false; return; }
+
+    const correct = ANSWER_KEY[text];
+    if (assigned === correct) {
+      card.classList.remove('wrong', 'matched');
+      card.classList.add('correct');
+    } else {
+      card.classList.remove('correct', 'matched');
+      card.classList.add('wrong');
+      // Shake animation: remove + re-add to retrigger
+      card.classList.remove('shake');
+      void card.offsetWidth; // reflow trick
+      card.classList.add('shake');
+      allCorrect = false;
+      anyWrong = true;
+
+      // Free up that category chip so user can retry
+      const wrongCat = assignments[i];
+      const chip = getCatChip(wrongCat);
+      if (chip) chip.classList.remove('used');
+      delete assignments[i];
+      const label = document.getElementById(`label-${i}`);
+      label.textContent = '';
+      card.classList.remove('matched');
+    }
+  });
+
+  updateScore();
+
+  if (allCorrect && Object.keys(assignments).length === HEADLINES.length) {
+    document.getElementById('final-message').classList.add('visible');
+    lockAll();
+  }
+}
+
+/* =============================================
+   RESET
+   ============================================= */
+function resetActivity() {
+  locked = false;
+  selectedHeadlineId = null;
+  assignments = {};
+  document.getElementById('final-message').classList.remove('visible');
+  document.getElementById('score-display').textContent = '0';
+  buildUI();
+}
+
+/* =============================================
+   SHOW ANSWERS (teacher mode)
+   ============================================= */
+function showAnswers() {
+  // Reset visual states
+  HEADLINES.forEach((text, i) => {
+    const card = getCard(i);
+    card.classList.remove('selected', 'correct', 'wrong', 'matched', 'shake');
+    const label = document.getElementById(`label-${i}`);
+    const correct = ANSWER_KEY[text];
+    label.textContent = '✓ ' + correct;
+    label.style.opacity = '1';
+    label.style.background = '#c8e6c9';
+    label.style.color = '#27613a';
+    label.style.padding = '3px 9px';
+    label.style.borderRadius = '20px';
+    label.style.display = 'inline-block';
+    card.classList.add('correct', 'locked');
+  });
+
+  // Mark all categories as used and locked
+  document.querySelectorAll('.category-chip').forEach(chip => {
+    chip.classList.add('used', 'locked');
+  });
+
+  document.getElementById('score-display').textContent = '10';
+  locked = true;
+}
+
+/* =============================================
+   HELPERS
+   ============================================= */
+function getCard(id) {
+  return document.querySelector(`.headline-card[data-id="${id}"]`);
+}
+function getCatChip(cat) {
+  return document.querySelector(`.category-chip[data-cat="${cat}"]`);
+}
+function clearCatSelection() {
+  document.querySelectorAll('.category-chip.selected-cat').forEach(c => c.classList.remove('selected-cat'));
+}
+function updateScore() {
+  const count = Object.values(assignments).length +
+    document.querySelectorAll('.headline-card.correct').length;
+  // Count only correctly matched (green)
+  const correct = document.querySelectorAll('.headline-card.correct').length;
+  const pending = Object.keys(assignments).length;
+  document.getElementById('score-display').textContent = correct + pending;
+}
+function lockAll() {
+  locked = true;
+  document.querySelectorAll('.headline-card').forEach(c => c.classList.add('locked'));
+  document.querySelectorAll('.category-chip').forEach(c => c.classList.add('locked'));
+}
+
+/* =============================================
+   INIT
+   ============================================= */
+document.addEventListener('DOMContentLoaded', buildUI);
+</script>
+</body>
+</html>
